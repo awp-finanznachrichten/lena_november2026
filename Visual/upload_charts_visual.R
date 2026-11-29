@@ -1,7 +1,7 @@
 library(RCurl)
 
 ###Set path with the charts
-setwd("C:/Users/simon/OneDrive/SDA_eidgenoessische_abstimmungen/20261129_LENA_Abstimmungen/Grafiken")
+setwd("C:/Users/simon/OneDrive/SDA_eidgenoessische_abstimmungen/Grafiken")
 
 ###Get Folders
 folders <- list.dirs(recursive = FALSE)
@@ -24,5 +24,4 @@ setwd("..")
 print(paste0("Chart ",zipfile_name," uploaded successfully"))
 Sys.sleep(5)
 }
-
 
