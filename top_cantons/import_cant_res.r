@@ -49,16 +49,13 @@ mapping_issues <- vot_raw$schweiz$vorlagen %>%
 
 
   
-cant_link <- "https://raw.githubusercontent.com/awp-finanznachrichten/lena_juni2026/refs/heads/master/Output_Switzerland/CH_Zivildienst_all_data.csv"
-
+cant_link <- "https://raw.githubusercontent.com/awp-finanznachrichten/lena_november2026/refs/heads/main/Output_Switzerland/CH_AHV_Finanzierung_all_data.csv"
 
 cant_names <- readr::read_csv(cant_link) %>%
   dplyr::group_by(Kantons_Nr) %>%
   dplyr::slice(1) %>%
   dplyr::select(Kantons_Nr,Kanton_d,Kanton_f,Kanton_i) %>%
   left_join(kanton_wappen_raw, join_by("Kanton_f" == "Canton"))
-
-
 
 cant <- vot_raw$schweiz$vorlagen$kantone %>%
   purrr::pluck() %>%
